@@ -1,0 +1,65 @@
+# Types of work Symosis does, with the different words RFPs and library documents use for
+# each one.
+#
+# The library search uses this list so that "Penetration Testing" in an RFP finds a card
+# tagged "external network penetration test". v1 needed exact label matches and found 0
+# items in testing. Library cards are tagged with the ids on the left. Add an alias when
+# an RFP uses a new word for known work. Add a work type when Symosis offers a new service.
+
+work_types:
+  external_network_pt:
+    label: External network penetration test
+    aliases: [external penetration, external network, internet-facing, perimeter, public ip, external test]
+  internal_network_pt:
+    label: Internal network penetration test
+    aliases: [internal penetration, internal network, active directory, entra, assumed breach, lateral movement, internal test]
+  web_app_pt:
+    label: Web application / API penetration test
+    aliases: [web application, web app, api, owasp, website, portal, web pages]
+  wireless_pt:
+    label: Wireless penetration test
+    aliases: [wireless, wi-fi, wifi, ssid, access point, rogue access]
+  social_engineering:
+    label: Social engineering
+    aliases: [social engineering, phishing, vishing, pretext, impersonation, osint]
+  physical_pt:
+    label: Physical penetration test
+    # Whole words "facility"/"facilities", not the prefix "facilit", which also matches
+    # "facilitate"/"facilitator" (found on the Iowa State RFP, Nov 2026).
+    aliases: [physical penetration, physical security, physical test, physical entry, facility, facilities, badge, tailgat]
+  red_team:
+    label: Red team / adversary simulation
+    aliases: [red team, adversary simulation, att&ck, purple team]
+  cloud_security:
+    label: Cloud security assessment
+    aliases: [cloud, aws, azure, gcp, microsoft 365, m365]
+  grc_assessment:
+    label: Security / compliance risk assessment
+    aliases: [risk assessment, compliance assessment, nist csf, iso 27001, gap assessment, governance]
+  soc_mdr:
+    label: Managed detection and response / SOC
+    aliases: [soc, mdr, siem, managed detection, security operations center, 24/7 monitoring, mssp]
+  iam:
+    label: Identity and access management
+    aliases: [identity, access management, iam, rbac, privileged access]
+  ot_ics:
+    label: OT / industrial control systems
+    aliases: [scada, ot, ics, industrial control, nerc cip, operational technology]
+  tabletop:
+    label: Cybersecurity exercises / tabletop
+    aliases: [tabletop, incident response exercise, incident management exercise, cybersecurity exercise, exercise design,
+              exercise facilitation, operational continuity exercise, after-action, ir plan]
+  vciso:
+    label: Virtual CISO / program management
+    aliases: [vciso, virtual ciso, security program management]
+  tprm:
+    label: Third-party risk management
+    aliases: [third-party risk, vendor risk, tprm, supplier risk]
+  # Added Nov 2026 for the real library: Symosis has method notes and past projects for both.
+  ai_governance:
+    label: AI governance / AI risk
+    aliases: [ai governance, artificial intelligence governance, iso 42001, ai rmf, responsible ai, ai risk, ai management system]
+  privacy:
+    label: Privacy / data protection assessment
+    # Specific phrases only: "privacy" alone appears in most RFPs' confidentiality terms.
+    aliases: [data protection, privacy assessment, privacy program, privacy impact, privacy gap, gdpr, ccpa, data mapping, privacy-by-design]

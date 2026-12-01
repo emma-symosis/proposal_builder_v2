@@ -1,0 +1,110 @@
+# Which Claude model and settings each pipeline step uses.
+#
+# Every AI call in the backend looks its step up here — model names are never written in
+# code. Change a model or effort level here, re-run the same RFP, and compare the two
+# traces (`pipeline compare <runA> <runB>`) to see whether it helped.
+#
+# effort: how hard the model thinks before answering — low | medium | high | xhigh | max.
+#   Higher = better on hard reasoning, slower and more expensive.
+# max_tokens: hard ceiling on the length of ONE answer. Hitting it is recorded as a
+#   "truncated" failure in the trace (never silently accepted).
+# refusal_fallback: when true, if the model declines a request (e.g. a security classifier
+#   misreads penetration-testing language), the API retries on a fallback model in the same
+#   call. Recorded in the trace when it happens.
+
+defaults:
+  model: claude-sonnet-4-6
+  effort: medium
+  max_tokens: 16000
+  refusal_fallback: true
+
+# USD per million tokens, used only to estimate each run's cost in its report.
+# cache_write = 5-minute cache writes (1.25× input). Update when prices change.
+prices_per_million:
+  claude-opus-5-5:   { input: 4.00, output: 20.00, cache_read: 0.20, cache_write: 5.00 }
+  claude-sonnet-5-5: { input: 2.00, output: 10.00, cache_read: 0.10, cache_write: 2.50 }
+  claude-haiku-5-5:  { input: 0.10, output: 0.50, cache_read: 0.01, cache_write: 0.125 }
+
+steps:
+  # Step 2 — read the whole RFP once and produce the requirements list, outline, rules,
+  # scoring and entry requirements. The most important call in the pipeline.
+  # Sonnet 5.5 chosen for cost (2026-11-20); compare against Opus 5.5 with `pipeline score`.
+  solicitation_map:
+    model: claude-sonnet-4-6
+    effort: medium
+    max_tokens: 64000
+
+  # Step 2 review — a second reader checks the map against the RFP (what the client is
+  # buying, missed or mislabelled requirements, deadline, scoring). A different model from
+  # the first reader, so it is less likely to repeat its blind spots. If it finds problems,
+  # the first reader (solicitation_map above) rewrites the map once.
+  map_review:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 32000
+
+  # Step 4a — design the outline: fit the RFP's required structure into the house template
+  # (config/proposal_template.yaml), place each requirement and Q&A answer. One call.
+  outline:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 16000
+
+  # Step 4b — a second AI reads the outline as a whole: fixes structure (a dropped past
+  # performance section, a repeated section, many short forms at the top level) and picks
+  # the team and past projects from short versions of every approved card. One call.
+  plan_review:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 16000
+
+  # Steps 3, 5 and 7 start on Sonnet 5.5 for cost, like Step 2. To try Opus for writing,
+  # change draft_section's model, run the same RFP again and compare both proposals with
+  # `pipeline scorecard-compare`.
+
+  # Step 3 — check each entry requirement against the company library (Go/No-Go memo).
+  qualify:
+    model: claude-sonnet-4-6
+    effort: high
+    max_tokens: 16000
+
+  # Step 5 — write one section of the proposal (one call per section, several at a time).
+  draft_section:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 16000
+
+  # Step 5, before writing — the shared brief every section's writer receives (storyline, terms,
+  # which section explains each shared topic). One small call per run.
+  proposal_brief:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 8000
+
+  # Step 7 — the separate reviewer that grades each must-have requirement's answer.
+  review:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 32000
+
+  # Step 7 — the second reviewer, which reads the whole proposal for problems no single
+  # section shows: repeats, contradictions, missed clarifications. One call.
+  proposal_review:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 16000
+
+  # Scorecard — the separate AI reviewer that grades a finished proposal's answer to each
+  # must-have requirement (`pipeline scorecard --review`). An evaluation tool, not a
+  # pipeline step: it grades human, v1 and v2 proposals the same way.
+  scorecard_review:
+    model: claude-sonnet-5-5
+    effort: medium
+    max_tokens: 32000
+
+  # Library build (`pipeline library-build`) — turns the team's master documents into library
+  # cards, one record per call. Not a proposal step; run when the masters change.
+  library_build:
+    model: claude-sonnet-5-5
+    effort: low
+    max_tokens: 8000

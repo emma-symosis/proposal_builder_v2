@@ -1,0 +1,71 @@
+# Library search test set: RFP phrases → the card(s) a good search should find.
+#
+# Used by `uv run pipeline search-eval` to compare search methods and embedding models.
+# Phrases marked [Nebraska] are copied from the LES RFP 125-26 or its Q&A; [paraphrase]
+# ones say the same thing in everyday words with few shared terms (the case meaning search
+# is for); [acronym] ones test exact terms that meaning search tends to blur.
+#
+# The expected ids point at the FICTIONAL test library (library/test/library.yaml). When
+# the real library is loaded, copy this file, keep the phrases and change the ids.
+#
+# `expect`: any of these ids in the results counts as a hit.
+# `kinds`: which card types the search looks at, as the pipeline does (method, person,
+#   project, example).
+# `no_good_answer: true`: the library has nothing suitable. These cases aren't scored;
+#   the report shows what each method returned, so a person can see whether it would
+#   suggest something misleading.
+
+cases:
+  # ── how we do the work (method notes) ──
+  - { id: ext-nebraska, kinds: [method], expect: [m-ext], query: "Discovery across both /21 subnets, in-depth testing of the 21 live IPs and the one public domain." }   # [Nebraska]
+  - { id: ext-formal, kinds: [method], expect: [m-ext], query: "The vendor shall conduct one external penetration test of internet-facing systems." }
+  - { id: ext-paraphrase, kinds: [method], expect: [m-ext], query: "Probe the services we expose to the outside world for weaknesses." }   # [paraphrase]
+  - { id: ext-acronym, kinds: [method], expect: [m-ext], query: "CVSS-rated findings for each public host" }   # [acronym]
+  - { id: int-nebraska, kinds: [method], expect: [m-int], query: "One internal penetration test covering approximately six hundred (600) live IP addresses within a single Active Directory/Entra environment." }   # [Nebraska]
+  - { id: int-assumed-breach, kinds: [method], expect: [m-int], query: "Should this be conducted as an assumed-breach/credentialed test (e.g., a provided device)?" }   # [Nebraska]
+  - { id: int-paraphrase, kinds: [method], expect: [m-int], query: "Show how an intruder who is already inside could take over our Windows domain." }   # [paraphrase]
+  - { id: int-acronym, kinds: [method], expect: [m-int], query: "AD and Entra ID privilege escalation" }   # [acronym]
+  - { id: web-nebraska, kinds: [method], expect: [m-web], query: "Payment portal (~150 pages) tested unauthenticated and authenticated with LES-provided credentials for one standard customer role." }   # [Nebraska]
+  - { id: web-formal, kinds: [method], expect: [m-web], query: "Two independent web application penetration tests against externally hosted environments." }   # [Nebraska]
+  - { id: web-paraphrase, kinds: [method], expect: [m-web], query: "Check whether one customer can see another customer's billing records online." }   # [paraphrase]
+  - { id: web-acronym, kinds: [method], expect: [m-web], query: "Applications shall be tested against the OWASP WSTG." }   # [acronym]
+  - { id: wifi-nebraska, kinds: [method], expect: [m-wifi], query: "Wireless penetration testing against up to ten (10) SSIDs located at a single LES facility." }   # [Nebraska]
+  - { id: wifi-rogue, kinds: [method], expect: [m-wifi], query: "Does wireless scope include rogue access point detection and guest network segmentation testing?" }   # [Nebraska]
+  - { id: wifi-paraphrase, kinds: [method], expect: [m-wifi], query: "Make sure visitors on our guest internet connection can't reach internal systems." }   # [paraphrase]
+  - { id: wifi-acronym, kinds: [method], expect: [m-wifi], query: "WPA2/WPA3-Enterprise configuration review" }   # [acronym]
+  - { id: phys-nebraska, kinds: [method], expect: [m-phys], query: "Perform both external and internal physical penetration testing for a minimum of four (4) LES facilities." }   # [Nebraska]
+  - { id: phys-paraphrase, kinds: [method], expect: [m-phys], query: "Attempt to gain entry to our buildings without permission." }   # [paraphrase]
+  - { id: phys-paraphrase-2, kinds: [method], expect: [m-phys], query: "Follow employees through secured doors and copy their access cards." }   # [paraphrase]
+  - { id: se-nebraska, kinds: [method], expect: [m-se], query: "Social engineering testing using four LES-provided scenarios." }   # [Nebraska]
+  - { id: se-paraphrase, kinds: [method], expect: [m-se], query: "Send fake emails to staff to see who clicks." }   # [paraphrase]
+  - { id: se-paraphrase-2, kinds: [method], expect: [m-se], query: "Call our help desk pretending to be an employee who forgot their password." }   # [paraphrase]
+  - { id: std-nist, kinds: [method], expect: [m-ext, m-int], query: "Testing shall follow NIST SP 800-115 or PTES." }   # [acronym]
+  - { id: std-attack, kinds: [method], expect: [m-int, m-se], query: "Map techniques used to MITRE ATT&CK." }   # [acronym]
+
+  # ── people ──
+  - { id: certs-nebraska, kinds: [person], expect: [p01, p02, p03, p04], query: "Staff hold GPEN, OSCP, CPTS, CEH or equivalent certifications." }   # [Nebraska]
+  - { id: lead-tester, kinds: [person], expect: [p01], query: "Lead tester holding OSCP with more than ten years of network testing experience." }
+  - { id: appsec-person, kinds: [person], expect: [p02], query: "Specialist in testing web applications and their APIs." }
+  - { id: physical-person, kinds: [person], expect: [p03], query: "Someone to lead the building break-in attempts and phishing work." }   # [paraphrase]
+  - { id: wifi-person, kinds: [person], expect: [p04], query: "A wireless networking expert." }
+  - { id: pm-person, kinds: [person], expect: [p05], query: "Single point of contact for schedule, status reporting and escalation." }
+  - { id: pm-acronym, kinds: [person], expect: [p05], query: "Project manager with a PMP." }   # [acronym]
+
+  # ── past projects (references) ──
+  - { id: ref-utility, kinds: [project], expect: [j01], query: "A reference from a public power utility for a similar penetration test." }
+  - { id: ref-utility-physical, kinds: [project], expect: [j01, j03], query: "Experience with a utility of similar size, including physical testing of operational sites." }
+  - { id: ref-banking, kinds: [project], expect: [j02], query: "Banking sector experience testing an online banking portal." }
+  - { id: ref-sector-nebraska, kinds: [project], expect: [j01, j02, j03], query: "Experience in the utility, energy or banking sector." }   # [Nebraska]
+  - { id: ref-water, kinds: [project], expect: [j03], query: "Physical security assessment of water treatment sites." }
+  - { id: ref-hospital, kinds: [project], expect: [j05], query: "Red team exercise for a hospital system." }
+  - { id: ref-transit, kinds: [project], expect: [j06], query: "Active Directory assessment for a transit agency." }
+  - { id: ref-campus, kinds: [project], expect: [j04], query: "Wireless assessment across a university campus." }
+  - { id: ref-detections, kinds: [project], expect: [j05], query: "Adversary emulation that led to new detections for the security operations team." }   # [paraphrase]
+
+  # ── example sections ──
+  - { id: example-method, kinds: [example], expect: [ex-method], query: "Describe how you will test the external network, the testing window and how critical findings are reported." }
+  - { id: example-understanding, kinds: [example], expect: [ex-understanding], query: "Restate the client's environment and how each area will be tested." }
+
+  # ── nothing suitable in the library (shown, not scored) ──
+  - { id: none-ot, kinds: [project, method], no_good_answer: true, query: "Testing of SCADA and industrial control systems at the generation plant." }
+  - { id: none-soc, kinds: [project, method], no_good_answer: true, query: "24/7 managed detection and response with SIEM monitoring." }

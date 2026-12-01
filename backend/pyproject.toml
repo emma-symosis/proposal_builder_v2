@@ -1,0 +1,58 @@
+[project]
+name = "proposal-builder"
+version = "0.1.0"
+description = "Symosis proposal builder v2 — AI pipeline and API"
+authors = [
+    { name = "emma-symosis", email = "emma@symosis.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.11.0",
+    "defusedxml>=0.7.1",
+    "fastapi>=0.165.0",
+    "fastembed>=0.5",
+    "matplotlib>=3.9",
+    "pdfplumber>=0.11.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "python-docx>=1.1",
+    "python-multipart>=0.0.34",
+    "pyyaml>=6.0.3",
+    "reportlab>=4.2",
+    "typer>=0.29.2",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+pipeline = "proposal_builder.cli:app"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pillow>=13.0.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "reportlab>=5.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "BLE"]
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"

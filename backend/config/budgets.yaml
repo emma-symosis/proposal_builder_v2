@@ -1,0 +1,57 @@
+# Length rules. Code — not the AI — uses these to set and enforce word budgets.
+#
+# Source: the proposals Symosis actually submitted (Nebraska/LES, Farmington Hills, New
+# Mexico, San Francisco, Iowa State, VA, Maryland, SBCERA), measured in the Nov 2026
+# review. v1's SECTION_LENGTH_BUDGET (lib/proposal-config.ts) used different numbers in a
+# few places (e.g. a 120–180 word cover letter); the submitted proposals' cover letters
+# run 300–500 words. Adjust any number here — the plan step re-reads this file each run.
+
+# Used to turn a page limit into a word budget: total_words = page_limit × words_per_page.
+words_per_page: 275
+
+# Default total size when the RFP gives no page limit, by type of request.
+proposal_types:
+  pen_test:
+    label: Penetration test / security testing
+    default_total_words: 8000
+  grc:
+    label: Governance, risk & compliance / assessment / program design
+    default_total_words: 6000
+  staffing:
+    label: Staffing / resource pool / IDIQ
+    default_total_words: 5500
+  rfi:
+    label: Request for Information
+    default_total_words: 3000
+  questionnaire:
+    label: Numbered questionnaire / "required specifications" responses
+    # Questionnaires are budgeted per item, not as a whole document.
+    default_total_words: null
+    words_per_item: { min: 150, max: 300 }
+
+# Typical range per kind of section. The planner picks a value inside the range, scaled
+# so the sections add up to the total budget; anything outside a range is flagged.
+section_kinds:
+  cover_letter:            { min: 300, max: 500 }
+  executive_summary:       { min: 300, max: 600 }
+  understanding:           { min: 500, max: 900 }
+  compliance_summary:      { min: 250, max: 400 }   # mostly a table
+  company_overview:        { min: 400, max: 800 }
+  reference_entry:         { min: 150, max: 350 }   # per past project / reference
+  past_performance:        { min: 60,  max: 150 }   # short intro; the projects are subsections
+  past_performance_entry:  { min: 180, max: 350 }   # per project: what we did + relevance to the client
+  reference_summary:       { min: 30,  max: 80 }    # a project already written up earlier: reference table + one pointer sentence
+  team:                    { min: 60,  max: 150 }   # intro + team table; the people are subsections
+  staff_bio:               { min: 150, max: 250 }   # per person
+  staff_summary:           { min: 70,  max: 130 }
+  group_intro:             { min: 30,  max: 80 }    # a grouping heading: introduces its subsections   # per person, short, when detailed bios are in the appendices
+  methodology_workstream:  { min: 250, max: 450 }   # per testing type / workstream
+  schedule:                { min: 250, max: 550 }
+  governance:              { min: 400, max: 900 }   # governance, quality, information protection…
+  pricing:                 { min: 200, max: 500 }   # price table + basis, travel, payment terms
+  assumptions:             { min: 400, max: 900 }
+  requirements_matrix:     { min: 250, max: 1100 }  # appendix table
+  other:                   { min: 150, max: 600 }
+
+# How far over its budget a section may run before it is sent back once to be shortened.
+overrun_tolerance: 0.10

@@ -1,0 +1,42 @@
+# Everything the app writes: traces (client RFP text + full prompts), uploads, library store.
+data/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.ruff_cache/
+
+# Frontend (added in phase 2)
+node_modules/
+.next/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+
+# Real client RFPs and submitted proposals used as test cases. Never committed.
+/tests/
+
+# The real company library (reference contacts, fees). Only the fictional test library is committed.
+backend/library/real/
+
+# Real client RFPs used as test runs (inside the backend test folder). Never committed.
+backend/tests/test_runs/
+
+backend/config/facts.yaml
+
+# Backend tests are kept out of the repo for now (the fixtures hold real policy numbers and contacts).
+backend/tests/
+docs/
+README.md

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Same brand colours and base styles as v1. */
+:root {
+  --brand-blue: #1B3A6B;
+  --brand-dark: #1A1A2E;
+}
+
+body {
+  background-color: #f8f9fb;
+  color: #1A1A2E;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Gaps the team must fill, as highlighted in the Word file. */
+.needs {
+  background: #fef08a;
+  font-weight: 600;
+  border-radius: 3px;
+  padding: 0 2px;
+}

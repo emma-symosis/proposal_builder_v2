@@ -1,0 +1,342 @@
+# ─────────────────────────────────────────────────────────────────────────────────────
+#  TEST DATA — FICTIONAL. Not Symosis staff, clients, projects or figures.
+# ─────────────────────────────────────────────────────────────────────────────────────
+# A stand-in company library, so Steps 3–6 can be built and tested before the real
+# library is cleaned up. Every person, client, date, fee and contact below is made up.
+# Proposals produced from it are marked as test output. To switch to the real library,
+# point PB_LIBRARY_DIR at a folder with the same files (see library/README.md).
+#
+# Deliberate gaps, so the "missing information" paths are exercised:
+#   - project j04 has no fee and its reference has not agreed (no consent_date);
+#   - project j07 is not approved for use;
+#   - person p06 is unavailable;
+#   - there is no OT/SCADA project, so an RFP requiring one should come out "no proof".
+
+source: "TEST DATA (fictional) — backend/library/test/library.yaml"
+is_test_data: true
+
+people:
+  - id: p01
+    name: Jordan Avery (TEST)
+    title: Principal Penetration Tester
+    employment: employee
+    location: Austin, TX, USA
+    years_experience: 14
+    certifications: [OSCP, GPEN, CISSP]
+    education: [BS Computer Science]
+    work_types: [external_network_pt, internal_network_pt, red_team, wireless_pt]
+    industries: [utilities, banking, public sector]
+    bio: >-
+      Leads network and Active Directory testing engagements. Has run internal assumed-breach tests for
+      utilities and credit unions, and coordinates rules of engagement and daily status calls with client
+      IT teams.
+    default_hours: 160
+    approved: true
+
+  - id: p02
+    name: Morgan Patel (TEST)
+    title: Senior Application Security Consultant
+    employment: employee
+    location: Denver, CO, USA
+    years_experience: 11
+    certifications: [OSWE, CEH, GWAPT]
+    education: [MS Information Security]
+    work_types: [web_app_pt, cloud_security]
+    industries: [banking, healthcare, public sector]
+    bio: >-
+      Tests customer-facing web applications and APIs against the OWASP Web Security Testing Guide, including
+      authenticated role-based testing of payment portals.
+    default_hours: 120
+    approved: true
+
+  - id: p03
+    name: Riley Okafor (TEST)
+    title: Physical and Social Engineering Lead
+    employment: employee
+    location: Omaha, NE, USA
+    years_experience: 12
+    certifications: [CPTS, CEH]
+    education: [BA Criminal Justice]
+    work_types: [physical_pt, social_engineering]
+    industries: [utilities, public sector, healthcare]
+    bio: >-
+      Plans and runs physical entry testing and phishing and phone pretext campaigns, with signed
+      authorization letters and pre-agreed stop conditions.
+    default_hours: 100
+    approved: true
+
+  - id: p04
+    name: Casey Lindqvist (TEST)
+    title: Wireless and Infrastructure Consultant
+    employment: contractor
+    location: Kansas City, MO, USA
+    years_experience: 9
+    certifications: [OSCP, CWNA]
+    education: [BS Network Engineering]
+    work_types: [wireless_pt, internal_network_pt]
+    industries: [utilities, education]
+    bio: >-
+      Assesses enterprise wireless networks: guest isolation, rogue access points and WPA2/WPA3-Enterprise
+      configuration.
+    default_hours: 60
+    approved: true
+
+  - id: p05
+    name: Sam Delgado (TEST)
+    title: Engagement Manager
+    employment: employee
+    location: Sunnyvale, CA, USA
+    years_experience: 16
+    certifications: [PMP, CISM]
+    education: [MBA]
+    work_types: [vciso, grc_assessment]
+    industries: [public sector, utilities, banking]
+    bio: >-
+      Single point of contact for public-sector engagements: schedule, status reporting, escalation and
+      the final executive debrief.
+    default_hours: 60
+    approved: true
+
+  - id: p06
+    name: Taylor Brooks (TEST)
+    title: OT Security Specialist
+    employment: partner
+    location: Houston, TX, USA
+    years_experience: 10
+    certifications: [GICSP]
+    education: [BS Electrical Engineering]
+    work_types: [ot_ics]
+    industries: [utilities, manufacturing]
+    bio: Assesses industrial control system networks with passive, safety-first methods.
+    default_hours: 80
+    available: false
+    approved: true
+
+projects:
+  - id: j01
+    client: Riverbend Public Power District (TEST)
+    client_size: About 900 employees; 210,000 electric customers
+    industry: utilities
+    work_types: [external_network_pt, internal_network_pt, social_engineering, physical_pt]
+    start: 2025-09-08
+    end: 2025-11-14
+    hours: 520
+    fee_usd: 78000
+    delivered_by: Symosis Security LLC
+    summary: >-
+      External and internal penetration test of a public power utility's corporate network, with a phishing
+      campaign and physical entry testing at three facilities.
+    deliverables: [Technical report, Executive debrief, Remediation retest letter]
+    outcome: Domain administrator path closed within 30 days; retest confirmed all critical findings fixed.
+    reference: { name: Dana Whitfield (TEST), title: IT Security Manager, email: dana.whitfield@example.org, phone: "+1 555 0100 201", consent_date: 2026-09-15 }
+    may_not_claim: [NERC CIP compliance work, OT network testing]
+    approved: true
+
+  - id: j02
+    client: Northfield Community Credit Union (TEST)
+    client_size: About 350 employees
+    industry: banking
+    work_types: [web_app_pt, external_network_pt]
+    start: 2026-02-02
+    end: 2026-03-20
+    hours: 240
+    fee_usd: 41500
+    delivered_by: Symosis Security LLC
+    summary: Authenticated testing of an online banking portal and its APIs, plus an external network test.
+    deliverables: [Technical report, Developer remediation workshop]
+    outcome: Two high-risk authorization flaws fixed before the portal's public relaunch.
+    reference: { name: Lee Romero (TEST), title: CISO, email: lee.romero@example.org, phone: "+1 555 0100 202", consent_date: 2026-08-01 }
+    approved: true
+
+  - id: j03
+    client: Harbor City Water Authority (TEST)
+    client_size: About 600 employees
+    industry: utilities
+    work_types: [physical_pt, social_engineering, wireless_pt]
+    start: 2025-04-07
+    end: 2025-05-30
+    hours: 180
+    fee_usd: 29900
+    delivered_by: Symosis Security LLC
+    summary: Physical entry, badge cloning and phone pretext testing at four sites, with a wireless review.
+    deliverables: [Physical security report, Awareness training input]
+    outcome: Badge reader and visitor process changes made at all four sites.
+    reference: { name: Pat Morales (TEST), title: Facilities Security Director, email: pat.morales@example.org, phone: "+1 555 0100 203", consent_date: 2026-07-10 }
+    approved: true
+
+  - id: j04
+    client: Example State University (TEST)
+    client_size: About 28,000 students
+    industry: education
+    work_types: [wireless_pt, internal_network_pt]
+    start: 2024-10-01
+    end: 2024-11-15
+    hours: 150
+    fee_usd: null
+    delivered_by: Symosis Security LLC
+    summary: Campus wireless assessment across 40 buildings and an internal network test of the admin domain.
+    deliverables: [Technical report]
+    reference: { name: Chris Nakamura (TEST), title: Network Security Lead, email: null, phone: null, consent_date: null }
+    approved: true
+
+  - id: j05
+    client: Granite Health Network (TEST)
+    client_size: About 4,000 employees
+    industry: healthcare
+    work_types: [red_team, social_engineering, internal_network_pt]
+    start: 2025-06-02
+    end: 2025-08-29
+    hours: 610
+    fee_usd: 96000
+    delivered_by: Symosis Security LLC
+    summary: Three-month red team exercise mapped to MITRE ATT&CK, ending in a purple-team detection workshop.
+    deliverables: [Red team report, Detection gap list, Executive debrief]
+    outcome: 14 new detections deployed by the client's SOC.
+    reference: { name: Robin Asante (TEST), title: VP Information Security, email: robin.asante@example.org, phone: "+1 555 0100 205", consent_date: 2026-10-02 }
+    approved: true
+
+  - id: j06
+    client: Midland Regional Transit (TEST)
+    client_size: About 1,200 employees
+    industry: public sector
+    work_types: [internal_network_pt, external_network_pt]
+    start: 2026-05-04
+    end: 2026-06-12
+    hours: 200
+    fee_usd: 33000
+    delivered_by: Symosis Security LLC
+    summary: Internal assumed-breach test of a single Active Directory forest of about 700 hosts, plus external testing.
+    deliverables: [Technical report, Retest letter]
+    outcome: Tiered admin model introduced after the test.
+    reference: { name: Alex Ferreira (TEST), title: IT Director, email: alex.ferreira@example.org, phone: "+1 555 0100 206", consent_date: 2026-09-30 }
+    approved: true
+
+  - id: j07
+    client: Coastal Logistics Co (TEST)
+    client_size: About 2,000 employees
+    industry: logistics
+    work_types: [cloud_security]
+    start: 2025-01-13
+    end: 2025-02-21
+    hours: 90
+    fee_usd: 18000
+    delivered_by: Partner — Example Cloud Partners LLC
+    summary: AWS configuration review delivered through a partner.
+    may_not_claim: [Symosis as prime contractor]
+    approved: false
+
+methods:
+  - id: m-ext
+    work_type: external_network_pt
+    title: External network penetration testing
+    text: >-
+      Discovery across the client's registered address ranges confirms which hosts are live. In-depth testing
+      then covers the confirmed live addresses: service enumeration, vulnerability validation and controlled
+      exploitation within the agreed rules of engagement. Findings are rated with CVSS and the client's own
+      risk scale.
+    steps: [Confirm scope and rules of engagement, Discover live hosts across supplied ranges, Enumerate services, Validate and safely exploit, Report and debrief]
+    standards: [PTES, NIST SP 800-115]
+    deliverables: [Technical findings, Evidence screenshots, Prioritised remediation]
+  - id: m-int
+    work_type: internal_network_pt
+    title: Internal network and Active Directory testing
+    text: >-
+      Starting from a client-provided device or account (assumed breach), testers map the internal network and
+      Active Directory, test for privilege escalation and lateral movement paths, and show the shortest
+      realistic path to sensitive systems. No denial-of-service techniques are used.
+    steps: [Deploy test device or VPN access, Map hosts and directory, Test privilege escalation paths, Demonstrate impact safely, Report attack paths]
+    standards: [MITRE ATT&CK, NIST SP 800-115]
+    deliverables: [Attack path diagrams, Technical findings, Remediation plan]
+  - id: m-web
+    work_type: web_app_pt
+    title: Web application and API testing
+    text: >-
+      Each application is tested unauthenticated and, where accounts are provided, for each in-scope role:
+      authentication, session handling, authorization between roles, input handling and business logic.
+    steps: [Map application and roles, Test authentication and sessions, Test authorization between roles, Test input handling and logic, Retest fixes]
+    standards: [OWASP WSTG, OWASP ASVS]
+    deliverables: [Per-application findings, Developer guidance]
+  - id: m-wifi
+    work_type: wireless_pt
+    title: Wireless testing
+    text: >-
+      On site, testers survey in-scope networks and access points, test encryption and authentication settings,
+      guest network isolation and rogue access point detection.
+    steps: [Survey networks and access points, Test authentication and encryption, Test guest isolation, Check rogue access point detection]
+    standards: [NIST SP 800-153]
+    deliverables: [Wireless findings, Heat map notes]
+  - id: m-se
+    work_type: social_engineering
+    title: Social engineering
+    text: >-
+      Phishing and phone pretext scenarios are agreed in advance with the client, use client-approved target
+      lists, and never collect real passwords beyond proof of submission.
+    steps: [Agree scenarios and targets, Run campaigns, Track results, Report by department without naming individuals]
+    standards: [MITRE ATT&CK]
+    deliverables: [Campaign results, Awareness recommendations]
+  - id: m-phys
+    work_type: physical_pt
+    title: Physical penetration testing
+    text: >-
+      Testers attempt entry at agreed facilities during agreed windows, carrying a signed authorization letter and
+      an emergency contact list. Stop conditions and safety rules are agreed before testing starts.
+    steps: [Agree facilities, windows and stop conditions, Reconnaissance, Entry attempts, Report with photos]
+    standards: [Client-approved rules of engagement]
+    deliverables: [Physical findings with photos, Recommendations per site]
+
+standard_sections:
+  - id: std-governance
+    topic: governance
+    title: Engagement governance (TEST)
+    approved: true
+    text: >-
+      One named lead is the client's single point of contact. At kickoff we agree approval authorities, the
+      progress-review rhythm and escalation contacts. Progress reviews cover completed work, upcoming activities,
+      decisions needed, dependencies and effort used against plan.
+  - id: std-quality
+    topic: quality
+    title: Quality review before release (TEST)
+    approved: true
+    text: >-
+      Every deliverable passes a technical review and a separate quality review (clarity, completeness,
+      formatting) before the client sees it. Client comments are logged with how each was resolved, and the
+      approved version is released with its editable source files.
+  - id: std-info
+    topic: information_protection
+    title: Information protection (TEST)
+    approved: false
+    text: >-
+      Project information stays in client-approved repositories, with access limited to the people assigned.
+
+examples:
+  - id: ex-understanding
+    source_proposal: TEST-EXAMPLE-PROPOSAL-A
+    proposal_type: pen_test
+    section_kind: understanding
+    heading: Understanding of the Environment
+    text: >-
+      Riverbend's environment, as described in the RFP and its answers to questions, has three parts we will
+      test: two public address ranges with 18 live hosts, one Active Directory domain of about 700 hosts, and
+      three facilities. The table below restates each area, what Riverbend told bidders, and how we will test it.
+  - id: ex-method
+    source_proposal: TEST-EXAMPLE-PROPOSAL-A
+    proposal_type: pen_test
+    section_kind: methodology_workstream
+    heading: External Network Testing
+    text: >-
+      We will scan both registered ranges to confirm which hosts are live, then test the 18 confirmed hosts in
+      depth. Testing runs from our U.S. lab during the agreed window, 8 a.m. to 6 p.m. Central. Any critical
+      finding is reported by phone within 24 hours. Output: findings table with evidence and a prioritised fix list.
+  - id: ex-reference
+    source_proposal: TEST-EXAMPLE-PROPOSAL-A
+    proposal_type: pen_test
+    section_kind: reference_entry
+    heading: Reference — a regional utility
+    text: >-
+      Relevance to the client: like this RFP, the engagement combined internal Active Directory testing with
+      physical entry testing at operational sites, for a utility of similar size.
+
+sample_reports:
+  - { id: r-net, title: "Sample Network Penetration Test Report (TEST)", work_types: [external_network_pt, internal_network_pt], file: "test/sample-network-report.pdf", approved_for_release: true }
+  - { id: r-web, title: "Sample Web Application Test Report (TEST)", work_types: [web_app_pt], file: "test/sample-web-report.pdf", approved_for_release: true }
+  - { id: r-red, title: "Sample Red Team Report (TEST)", work_types: [red_team, social_engineering], file: "test/sample-red-team-report.pdf", approved_for_release: false }

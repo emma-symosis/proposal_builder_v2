@@ -1,0 +1,189 @@
+# The house proposal structure: the sections a Symosis technical proposal normally has,
+# in order. Step 4a (outline) fits the RFP's required structure into it.
+#
+# Source: the "Proposal Outline" in 01 Symosis_Proposal_Starter_Kit_Internal.docx (100 Content
+# Library), the team's written standard, followed in its order:
+#   Cover page and contents · 1 Executive Summary · 2 Compliance Matrix · 3 About Symosis and
+#   Past Performance · 4 Scope and Technical Approach · 5 Deliverables and Schedule ·
+#   6 Proposed Team · 7 Delivery Management and Quality · 8 Assumptions and Exceptions ·
+#   Appendices (detailed bios, references, approved sample reports, required forms) ·
+#   Cost Proposal.
+# The cover page is made by the export step. Each section's purpose uses the Kit's "What to
+# Include" wording, with the detail learned from the submitted proposals (Iowa State, New
+# Mexico, LES, Farmington Hills, BPM, VA).
+#
+# How the outline step uses it:
+#   - The RFP's required sections always keep their own headings, labels and order.
+#   - House sections go around them: front matter before, the rest after, as listed here.
+#   - A house section is left out when an RFP section already covers the same ground; that
+#     RFP section then carries the content (e.g. a required "Qualifications" section takes
+#     the company overview).
+#
+# include:
+#   always            — every proposal
+#   when_clarifications — only when the RFP has Q&A answers or the client's scope figures
+#   when_pricing      — only when the RFP asks for price content
+#   when_samples      — only when the RFP asks for sample reports or deliverables
+#   when_forms        — only when the RFP has forms to complete
+#   if_room           — dropped first when a page limit is tight
+#
+# kind: the section kind (see models/solicitation.py); it decides the word budget
+# (budgets.yaml) and what the writer is given.
+
+sections:
+  - id: contents
+    heading: Table of Contents
+    kind: other
+    include: always
+    purpose: Built by Word from the headings; nothing to write.
+
+  # 1
+  - id: executive_summary
+    heading: Executive Summary
+    kind: executive_summary
+    include: always
+    purpose: >-
+      The client's needs, our proposed solution, and why Symosis is qualified, in about one
+      page. Why Symosis in the first two sentences, backed by evidence (named projects,
+      people, credentials). Written last, from the finished sections.
+
+  # 2
+  - id: compliance_matrix
+    heading: Compliance Matrix
+    kind: requirements_matrix
+    include: always
+    purpose: >-
+      Table built by code: each RFP requirement and the proposal section that answers it,
+      so an evaluator can find every answer.
+
+  # 3
+  - id: company_overview
+    heading: About Symosis and Past Performance
+    kind: company_overview
+    include: always
+    purpose: >-
+      A brief company overview: profile, the capabilities relevant to this client and how
+      each applies, expertise and credentials. The selected projects follow in the
+      subsection.
+
+  - id: past_performance
+    parent: company_overview
+    heading: Selected Past Performance
+    kind: past_performance
+    include: always
+    purpose: >-
+      A short introduction, then one subsection per selected project relevant to this RFP
+      (added by code), each ending with its relevance to this client.
+
+  # 4
+  - id: scope_approach
+    heading: Scope and Technical Approach
+    kind: other
+    include: always
+    purpose: >-
+      Two or three sentences introducing our understanding of the assignment and how we will
+      execute it; the detail is in the subsections.
+
+  - id: understanding
+    parent: scope_approach
+    heading: Understanding of the Assignment and Clarifications
+    kind: understanding
+    include: when_clarifications
+    purpose: >-
+      The client's situation and goals in their own terms, with their scope figures. A table
+      of the published clarifications that shape the work (what the client confirmed, and
+      how our approach reflects it).
+
+  - id: approach
+    parent: scope_approach
+    heading: Technical Approach
+    kind: methodology_workstream
+    include: always
+    purpose: >-
+      How we will execute each workstream: one subsection per workstream or phase, with its
+      methods, tools and validation, ending with its outputs.
+
+  # 5
+  - id: work_plan
+    heading: Deliverables and Schedule
+    kind: schedule
+    include: always
+    purpose: >-
+      What the client receives and the completion criteria for each deliverable; project
+      phases, milestones and dependencies; contract period and availability.
+
+  # 6
+  - id: team
+    heading: Proposed Team
+    kind: team
+    include: always
+    purpose: >-
+      Named personnel in a table, then one subsection per person (added by code): their
+      responsibilities for this client, relevant experience, certifications and a short bio.
+      Detailed bios are in the appendices.
+
+  # 7
+  - id: governance
+    heading: Delivery Management and Quality
+    kind: governance
+    include: always
+    purpose: >-
+      Communications and reporting, quality reviews before anything is released, escalation,
+      change control, and secure handling of client data.
+
+  # 8
+  - id: assumptions
+    heading: Assumptions and Exceptions
+    kind: assumptions
+    include: always
+    purpose: >-
+      Client responsibilities, access requirements and exclusions that the approach and price
+      assume; then any exceptions Symosis takes to the RFP's terms, or a clear statement that
+      it takes none.
+
+  # Appendices
+  - id: appendices
+    heading: Appendices
+    kind: other
+    include: always
+    purpose: One sentence listing the appendices that follow.
+
+  - id: detailed_bios
+    parent: appendices
+    heading: Detailed Bios
+    kind: staff_bio
+    include: always
+    purpose: A full bio for each proposed team member, in the order of the team table.
+
+  - id: references
+    parent: appendices
+    heading: References
+    kind: reference_entry
+    include: always
+    purpose: Contacts who can speak to comparable work, with each engagement's relevance.
+
+  - id: sample_reports
+    parent: appendices
+    heading: Approved Sample Reports
+    kind: other
+    include: when_samples
+    purpose: >-
+      The sample reports or deliverables provided, each with what it shows and the project
+      it comes from (redacted for client confidentiality).
+
+  - id: required_forms
+    parent: appendices
+    heading: Required Forms
+    kind: other
+    include: when_forms
+    purpose: The forms the RFP requires, each listed with where it is in the submission.
+
+  # Cost
+  - id: pricing_terms
+    heading: Cost Proposal
+    kind: pricing
+    include: when_pricing
+    purpose: >-
+      Pricing in the format and volume the RFP requires. Next to the price: what the rate
+      covers, what the hours include, travel, invoicing and payment terms, from the RFP and
+      its Q&A.

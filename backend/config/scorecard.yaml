@@ -1,0 +1,78 @@
+# Scorecard rules: how a finished proposal is graded (`pipeline scorecard`).
+#
+# The scorecard grades a proposal document — the human-submitted one, a v1 draft or a v2
+# draft — so they can be compared on the same checks. Every threshold below came from
+# measuring the real samples on 2026-11-22:
+#
+#                                           Nebraska (won)   Airport/CCDOA (bad)
+#   client named per 1,000 words                 14.6              1.2
+#   hedging words per 1,000 words                12.6             29.0
+#   leftover-note hits                              2               16
+#
+# Change a number here, re-run the scorecard on the same documents, and compare. A check
+# that stops separating the good sample from the bad one is a broken check.
+
+thresholds:
+  # The client's name (or acronym) per 1,000 words. A proposal written for THIS client
+  # names it constantly; a generic one barely does.
+  client_mentions_per_1k_min: 5.0
+  # Share of top-level sections that name the client at least once.
+  sections_naming_client_min: 0.8
+  # Share of the client's own scope numbers (IP counts, sites, users…) repeated back.
+  scope_numbers_echoed_min: 0.8
+  # Nervous wording per 1,000 words (see word_lists.hedging).
+  hedging_per_1k_max: 20.0
+  # Marketing words per 1,000 words (see word_lists.hype).
+  hype_per_1k_max: 0.5
+  # Paragraphs this long or longer that appear twice count as repeats.
+  duplicate_paragraph_min_words: 30
+
+word_lists:
+  hype:
+    - world-class
+    - industry-leading
+    - best-in-class
+    - cutting-edge
+    - uniquely
+    - proven
+    - robust
+    - seamless
+    - state-of-the-art
+    - deep expertise
+    - trusted advisor
+    - leverage
+    - leverages
+    - leveraging
+  hedging:
+    - evidence
+    - approve
+    - approved
+    - approval
+    - verify
+    - verified
+    - verification
+    - confirm
+    - confirmed
+    - confirmation
+
+# Text that must never reach a client: internal notes, editing instructions, Word errors.
+# Python regular expressions, matched case-sensitively unless they start with (?i).
+# `[NEEDS: …]` gap markers are counted separately (they're expected in a draft).
+leftover_markers:
+  - '\bTODO\b'
+  - '\bTBD\b'
+  - '\bCONFIRM\b'
+  - '\bHOLD\b'
+  - 'NEEDS (?:INPUT|APPROVAL)'
+  - '\bXX+\b'
+  - '(?i)lorem ipsum'
+  - 'Error! Bookmark'
+  - '(?i)will be completed before submission'
+  - '(?i)\bdelete section\b'
+  - '(?i)generate the page numbers'
+  - '(?i)not established'
+  - 'DRAFT FOR REVIEW'
+  - '(?i)\bpending\b'
+  - '(?i)\bstill required:'
+  # Square-bracket notes like [CONFIRM], [Insert name], [Client] — but not [NEEDS: …].
+  - '\[(?!NEEDS:)[^\]\n]{1,40}\]'

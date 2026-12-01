@@ -1,0 +1,32 @@
+# How the library search ranks cards (Steps 3 and 4).
+#
+# Three signals are combined:
+#   keywords  — exact words ("OSCP", "Active Directory"); BM25 ranking
+#   work_type — the RFP and the card are about the same type of work (config/work_types.yaml)
+#   meaning   — an open-source embedding model that runs locally (no API, nothing leaves
+#               the machine): matches ideas, e.g. "gain entry to our buildings" → physical testing
+#
+# Pick the model with `uv run pipeline search-eval`, which grades every candidate below on
+# evals/library_search.yaml (RFP phrases → the card they should find) and writes a report.
+# Change `model`, re-run the eval, compare.
+
+meaning_search:
+  enabled: true
+  model: BAAI/bge-base-en-v1.5
+  # Below this similarity (0–1) a card isn't counted as close in meaning at all.
+  min_similarity: 0.0
+
+weights:
+  keywords: 1.0
+  work_type: 0.5
+  meaning: 1.0
+
+# Candidates for search-eval, with the text each model expects in front of a query or a
+# library card (from each model's documentation). All are free for commercial use and run
+# through `fastembed` (ONNX, no PyTorch). Downloaded once into data/models/.
+models:
+  sentence-transformers/all-MiniLM-L6-v2: { query_prefix: "", document_prefix: "", size_mb: 90 }
+  BAAI/bge-small-en-v1.5: { query_prefix: "Represent this sentence for searching relevant passages: ", document_prefix: "", size_mb: 67 }
+  BAAI/bge-base-en-v1.5: { query_prefix: "Represent this sentence for searching relevant passages: ", document_prefix: "", size_mb: 210 }
+  nomic-ai/nomic-embed-text-v1.5: { query_prefix: "search_query: ", document_prefix: "search_document: ", size_mb: 520 }
+  snowflake/snowflake-arctic-embed-m: { query_prefix: "Represent this sentence for searching relevant passages: ", document_prefix: "", size_mb: 430 }
